@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/* ── Tailwind v4 Theme Tokens — Matching manx-13.vercel.app aesthetic ── */
+@theme inline {
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: var(--font-league-gothic), "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Pure Black Palette — like the reference */
+  --color-bg: #0a0a0a;
+  --color-bg-elevated: #0d0d0d;
+  --color-bg-card: #111111;
+  --color-bg-card-hover: #161616;
+  --color-surface: #1a1a1a;
+
+  /* Lime Accent — matching reference site's #a3e635 / #adeb33 */
+  --color-lime: #a3e635;
+  --color-lime-bright: #adeb33;
+  --color-lime-dim: #7fba1c;
+  --color-lime-glow: rgba(173, 235, 51, 0.15);
+  --color-lime-glow-strong: rgba(173, 235, 51, 0.25);
+
+  /* Text — white at various opacities */
+  --color-text-primary: rgba(255, 255, 255, 0.9);
+  --color-text-secondary: rgba(255, 255, 255, 0.55);
+  --color-text-muted: rgba(255, 255, 255, 0.35);
+  --color-text-faint: rgba(255, 255, 255, 0.20);
+
+  /* Borders */
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-default: rgba(255, 255, 255, 0.12);
+  --color-border-hover: rgba(255, 255, 255, 0.20);
+  --color-border-lime: rgba(163, 230, 53, 0.30);
+
+  /* Custom Animations */
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-in: fade-in 0.6s ease-out both;
+  --animate-blink: blink 1s step-end infinite;
+  --animate-glow-pulse: glow-pulse 4s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+}
+
+/* ── Keyframes ── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(173, 235, 51, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(173, 235, 51, 0.15);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0%, 90%, 100% { background-position: calc(-100% - 200px) 0; }
+  30%, 60% { background-position: calc(100% + 200px) 0; }
+}
+
+/* ── Global Styles ── */
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(163, 230, 53, 0.25);
+  color: #fff;
+}
+
+/* ── Card Styles ── */
+.card-glass {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 24px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-glass:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--color-border-hover);
+}
+
+/* ── Gradient border card (matching reference ::before technique) ── */
+.card-gradient-border {
+  position: relative;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.card-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  padding: 1px;
+  background: linear-gradient(
+    137deg,
+    rgba(163, 230, 53, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 40%,
+    rgba(255, 255, 255, 0) 70%,
+    rgba(163, 230, 53, 0.1) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ── Glow shadow ── */
+.glow-lime {
+  box-shadow: 0 0 60px rgba(173, 235, 51, 0.12);
+}
+
+.glow-lime-hover:hover {
+  box-shadow: 0 0 60px rgba(173, 235, 51, 0.15);
+}
+
+/* ── Section heading accent ── */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 1rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+  border: 1px solid var(--color-border-lime);
+  background: rgba(163, 230, 53, 0.05);
+}
+
+/* ── Gradient text ── */
+.text-gradient-lime {
+  background: linear-gradient(135deg, var(--color-lime-bright), var(--color-lime));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Hyperspace Portal Transition Animations ── */
+main {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), 
+              opacity 0.8s ease-in-out, 
+              filter 0.8s ease-in-out;
+  transform-origin: center center;
+}
+
+body.portal-sucking main {
+  transform: scale(0.9) rotate(2deg);
+  opacity: 0;
+  filter: blur(10px) contrast(150%);
+}
+
+body.portal-assembling main {
+  transform: scale(1.08) rotate(-1deg);
+  opacity: 0;
+  filter: blur(8px) contrast(120%);
+}
