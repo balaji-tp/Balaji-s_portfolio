@@ -229,38 +229,37 @@ const Hero: React.FC = () => {
             </h1>
           </div>
 
-          {/* Center Image Container — Holographic Arch Frame */}
+          {/* Center Image Container — Holographic Circular Frame */}
           <div
-            className={`relative z-20 shrink-0 transition-all duration-1000 delay-200 flex items-end justify-center ${
+            className={`relative z-20 shrink-0 transition-all duration-1000 delay-200 flex items-center justify-center ${
               mounted ? "scale-100 opacity-100" : "scale-90 opacity-0"
             }`}
           >
             {/* Viewfinder HUD brackets */}
-            <div className="absolute -inset-3 pointer-events-none z-30 select-none">
+            <div className="absolute -inset-5 pointer-events-none z-30 select-none">
               <div className="absolute top-0 left-0 w-5 h-5 border-t border-l border-lime/40" />
               <div className="absolute top-0 right-0 w-5 h-5 border-t border-r border-lime/40" />
               <div className="absolute bottom-0 left-0 w-5 h-5 border-b border-l border-lime/40" />
               <div className="absolute bottom-0 right-0 w-5 h-5 border-b border-r border-lime/40" />
             </div>
 
+            {/* Rotating Tech Dash Ring */}
+            <div className="absolute -inset-2.5 rounded-full border border-dashed border-lime/30 animate-[spin_40s_linear_infinite] pointer-events-none" />
+
             {/* Glowing Ring Behind */}
-            <div className="absolute -inset-1 rounded-[160px_160px_32px_32px] bg-gradient-to-t from-lime/20 to-transparent blur-md opacity-70 animate-pulse pointer-events-none" />
+            <div className="absolute -inset-1 rounded-full bg-gradient-to-t from-lime/20 via-blue-500/10 to-transparent blur-md opacity-70 animate-pulse pointer-events-none" />
 
             <div 
-              className="relative w-[clamp(150px,24vw,340px)] h-[clamp(180px,32vw,460px)] rounded-[160px_160px_28px_28px] border border-lime/20 overflow-hidden bg-black flex items-end justify-center shadow-[0_0_50px_rgba(163,230,53,0.1)] group"
-              style={{
-                WebkitMaskImage: 'linear-gradient(to bottom, black 90%, transparent 100%)',
-                maskImage: 'linear-gradient(to bottom, black 90%, transparent 100%)'
-              }}
+              className="relative w-[clamp(180px,26vw,340px)] h-[clamp(180px,26vw,340px)] rounded-full border border-lime/30 overflow-hidden bg-black flex items-center justify-center shadow-[0_0_50px_rgba(163,230,53,0.15)] group"
             >
               <img
                 src="/profile.jpg"
                 alt="Balaji T P"
-                className="w-full h-auto max-h-full object-contain pointer-events-none select-none mix-blend-normal grayscale group-hover:grayscale-0 transform scale-[1.05] group-hover:scale-[1.08] transition-all duration-300"
+                className="w-full h-full object-cover pointer-events-none select-none mix-blend-normal transform scale-[1.02] group-hover:scale-[1.08] transition-all duration-300"
               />
               {/* Scanline Grid overlay */}
               <div 
-                className="absolute inset-0 pointer-events-none opacity-[0.08]"
+                className="absolute inset-0 pointer-events-none opacity-[0.05]"
                 style={{
                   backgroundImage: 'linear-gradient(rgba(163,230,53,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(163,230,53,0.15) 1px, transparent 1px)',
                   backgroundSize: '16px 16px'
