@@ -222,9 +222,9 @@ const Hero: React.FC = () => {
             }`}
           >
             {/* Tilted Lime Accent block */}
-            <div className="absolute -top-4 left-4 h-3 w-16 bg-lime transform -rotate-[12deg] rounded-sm sm:h-4 sm:w-24 md:-top-10 md:left-8 md:h-7 md:w-36" />
+            <div className="absolute -top-3 left-2 h-2.5 w-12 bg-lime transform -rotate-[12deg] rounded-sm sm:-top-4 sm:left-4 sm:h-4 sm:w-24 md:-top-10 md:left-8 md:h-7 md:w-36" />
             
-            <h1 className="font-display text-[clamp(50px,13vw,260px)] font-black leading-none text-right uppercase tracking-tight text-white select-none">
+            <h1 className="font-display text-[clamp(36px,10vw,260px)] font-black leading-none text-right uppercase tracking-tight text-white select-none">
               PORT<span className="text-lime">.</span>
             </h1>
           </div>
@@ -236,21 +236,21 @@ const Hero: React.FC = () => {
             }`}
           >
             {/* Viewfinder HUD brackets */}
-            <div className="absolute -inset-5 pointer-events-none z-30 select-none">
-              <div className="absolute top-0 left-0 w-5 h-5 border-t border-l border-lime/40" />
-              <div className="absolute top-0 right-0 w-5 h-5 border-t border-r border-lime/40" />
-              <div className="absolute bottom-0 left-0 w-5 h-5 border-b border-l border-lime/40" />
-              <div className="absolute bottom-0 right-0 w-5 h-5 border-b border-r border-lime/40" />
+            <div className="absolute -inset-3 sm:-inset-5 pointer-events-none z-30 select-none">
+              <div className="absolute top-0 left-0 w-3.5 h-3.5 sm:w-5 sm:h-5 border-t border-l border-lime/40" />
+              <div className="absolute top-0 right-0 w-3.5 h-3.5 sm:w-5 sm:h-5 border-t border-r border-lime/40" />
+              <div className="absolute bottom-0 left-0 w-3.5 h-3.5 sm:w-5 sm:h-5 border-b border-l border-lime/40" />
+              <div className="absolute bottom-0 right-0 w-3.5 h-3.5 sm:w-5 sm:h-5 border-b border-r border-lime/40" />
             </div>
 
             {/* Rotating Tech Dash Ring */}
-            <div className="absolute -inset-2.5 rounded-full border border-dashed border-lime/30 animate-[spin_40s_linear_infinite] pointer-events-none" />
+            <div className="absolute -inset-2 sm:-inset-2.5 rounded-full border border-dashed border-lime/30 animate-[spin_40s_linear_infinite] pointer-events-none" />
 
             {/* Glowing Ring Behind */}
             <div className="absolute -inset-1 rounded-full bg-gradient-to-t from-lime/20 via-blue-500/10 to-transparent blur-md opacity-70 animate-pulse pointer-events-none" />
 
             <div 
-              className="relative w-[clamp(180px,26vw,340px)] h-[clamp(180px,26vw,340px)] rounded-full border border-lime/30 overflow-hidden bg-black flex items-center justify-center shadow-[0_0_50px_rgba(163,230,53,0.15)] group"
+              className="relative w-[clamp(110px,26vw,340px)] h-[clamp(110px,26vw,340px)] rounded-full border border-lime/30 overflow-hidden bg-black flex items-center justify-center shadow-[0_0_50px_rgba(163,230,53,0.15)] group"
             >
               <img
                 src="/profile.jpg"
@@ -274,14 +274,14 @@ const Hero: React.FC = () => {
               mounted ? "translate-x-0 opacity-100" : "translate-x-12 opacity-0"
             }`}
           >
-            <h1 className="font-display text-[clamp(50px,13vw,260px)] font-black leading-none text-left uppercase tracking-tight text-white select-none">
+            <h1 className="font-display text-[clamp(36px,10vw,260px)] font-black leading-none text-left uppercase tracking-tight text-white select-none">
               FOLIO
             </h1>
 
             {/* Lime banner below FOLIO with typing text */}
-            <div className="absolute -bottom-5 right-2 sm:right-6 md:-bottom-9 md:right-8 bg-lime text-black font-mono font-bold uppercase px-3 py-1 text-[10px] md:px-5 md:py-1.5 md:text-[14px] tracking-wider transform rotate-[1deg] rounded-sm shadow-[0_4px_12px_rgba(163,230,53,0.15)] flex items-center min-w-[120px] justify-center">
+            <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 md:-bottom-9 md:right-8 bg-lime text-black font-mono font-bold uppercase px-2.5 py-0.5 text-[9px] sm:text-[10px] md:px-5 md:py-1.5 md:text-[14px] tracking-wider transform rotate-[1deg] rounded-sm shadow-[0_4px_12px_rgba(163,230,53,0.15)] flex items-center min-w-[100px] sm:min-w-[120px] justify-center whitespace-nowrap">
               <span>{displayedText}</span>
-              <span className="ml-0.5 animate-blink bg-black w-[2px] h-[12px] md:h-[16px] inline-block align-middle" />
+              <span className="ml-0.5 animate-blink bg-black w-[2px] h-[10px] md:h-[16px] inline-block align-middle" />
             </div>
           </div>
 
@@ -290,7 +290,7 @@ const Hero: React.FC = () => {
 
       {/* ── Middle: Elevator Pitch & Social Buttons (Nicely structured below the main graphic) ── */}
       <div
-        className={`relative z-10 mx-auto flex w-full max-w-[960px] flex-col items-center justify-between gap-6 px-4 py-6 md:flex-row md:py-8 transition-all duration-700 delay-500 ${
+        className={`relative z-10 mx-auto flex w-full max-w-[960px] flex-col items-center justify-between gap-6 px-4 py-8 md:flex-row md:py-8 transition-all duration-700 delay-500 ${
           mounted ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
         }`}
       >
@@ -308,7 +308,7 @@ const Hero: React.FC = () => {
         </div>
 
         {/* Buttons List */}
-        <div className="flex flex-wrap justify-center gap-3 md:justify-end">
+        <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3 md:justify-end w-full md:w-auto">
           {ACTION_LINKS.map((link) => (
             <a
               key={link.label}
@@ -317,8 +317,8 @@ const Hero: React.FC = () => {
               rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
               className={
                 link.variant === "filled"
-                  ? "inline-flex items-center gap-2 rounded-[12px] bg-lime px-4 py-2 text-[13px] font-semibold text-black hover:bg-lime-bright transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-bg"
-                  : "inline-flex items-center gap-2 rounded-[12px] border border-border-default bg-transparent px-4 py-2 text-[13px] text-text-secondary hover:border-lime/40 hover:text-white transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-border-hover"
+                  ? "inline-flex items-center gap-2 rounded-[12px] bg-lime px-3.5 py-2 text-[12px] sm:text-[13px] font-semibold text-black hover:bg-lime-bright transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-bg"
+                  : "inline-flex items-center gap-2 rounded-[12px] border border-border-default bg-transparent px-3.5 py-2 text-[12px] sm:text-[13px] text-text-secondary hover:border-lime/40 hover:text-white transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-border-hover"
               }
             >
               {link.icon}

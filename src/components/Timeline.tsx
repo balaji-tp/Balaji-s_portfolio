@@ -89,17 +89,17 @@ export default function Timeline() {
   }, []);
 
   return (
-    <section id="timeline" className="py-24 md:py-32 px-6 md:px-10">
+    <section id="timeline" className="py-16 md:py-32 px-4 sm:px-6 md:px-10">
       <div className="max-w-[920px] mx-auto">
         {/* Header */}
-        <div className="flex flex-col items-center gap-5 mb-16">
+        <div className="flex flex-col items-center gap-3 sm:gap-4 mb-12 md:mb-16">
           <span className="section-tag">
             // Journey
           </span>
-          <h2 className="text-[36px] md:text-[48px] font-bold tracking-tight text-center text-text-primary leading-[1.1]">
+          <h2 className="text-[32px] sm:text-[36px] md:text-[48px] font-bold tracking-tight text-center text-text-primary leading-[1.1]">
             Milestones & Laurels
           </h2>
-          <p className="text-text-muted text-[15px] text-center max-w-md leading-relaxed">
+          <p className="text-text-muted text-[14px] sm:text-[15px] text-center max-w-md leading-relaxed">
             A chronicle of achievements, growth, and the pursuit of excellence.
           </p>
         </div>
@@ -107,9 +107,9 @@ export default function Timeline() {
         {/* Timeline */}
         <div className="relative">
           {/* Vertical line */}
-          <div className="absolute top-0 bottom-0 left-4 md:left-1/2 md:-translate-x-[0.5px] w-[1px] bg-border-subtle" />
+          <div className="absolute top-0 bottom-0 left-3.5 sm:left-4 md:left-1/2 md:-translate-x-[0.5px] w-[1px] bg-border-subtle" />
 
-          <div className="flex flex-col gap-10 md:gap-14">
+          <div className="flex flex-col gap-8 sm:gap-10 md:gap-14">
             {timelineData.map((entry, index) => {
               const isLeft = index % 2 === 0;
 
@@ -119,7 +119,7 @@ export default function Timeline() {
                   className="relative flex items-start md:items-center w-full"
                 >
                   {/* Glowing dot */}
-                  <div className="absolute left-4 md:left-1/2 -translate-x-1/2 top-6 md:top-1/2 md:-translate-y-1/2 z-10">
+                  <div className="absolute left-3.5 sm:left-4 md:left-1/2 -translate-x-1/2 top-6 md:top-1/2 md:-translate-y-1/2 z-10">
                     <div className="w-3 h-3 rounded-full bg-lime shadow-[0_0_10px_rgba(163,230,53,0.6)] ring-4 ring-bg" />
                   </div>
 
@@ -128,7 +128,7 @@ export default function Timeline() {
                     ref={(el) => {
                       itemsRef.current[index] = el;
                     }}
-                    className={`w-full pl-12 transition-all duration-700 ease-out opacity-0 ${
+                    className={`w-full pl-10 sm:pl-12 transition-all duration-700 ease-out opacity-0 ${
                       isLeft
                         ? 'md:w-1/2 md:pl-0 md:pr-10 md:mr-auto -translate-x-8'
                         : 'md:w-1/2 md:pl-10 md:ml-auto translate-x-8'
@@ -148,21 +148,21 @@ export default function Timeline() {
 
 function TimelineCard({ entry }: { entry: TimelineEntry }) {
   return (
-    <InteractiveCard className="group bg-white/[0.02] border border-border-subtle rounded-[24px] p-5 md:p-6 hover:bg-white/[0.04] hover:border-white/[0.16] transition-all duration-300">
-      <div className="flex items-center gap-3 mb-3">
+    <InteractiveCard className="group bg-white/[0.02] border border-border-subtle rounded-[24px] p-4.5 sm:p-6 hover:bg-white/[0.04] hover:border-white/[0.16] transition-all duration-300">
+      <div className="flex items-center gap-2.5 sm:gap-3 mb-3">
         <span
-          className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wide ${categoryStyles[entry.category]}`}
+          className={`inline-block px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-medium tracking-wide ${categoryStyles[entry.category]}`}
         >
           {entry.category}
         </span>
-        <span className="text-[12px] font-mono text-lime bg-lime/10 px-2 py-0.5 rounded-md">
+        <span className="text-[11px] sm:text-[12px] font-mono text-lime bg-lime/10 px-2 py-0.5 rounded-md">
           {entry.year}
         </span>
       </div>
-      <h3 className="text-[17px] font-bold text-text-primary mb-2 leading-snug">
+      <h3 className="text-[16px] sm:text-[17px] font-bold text-text-primary mb-2 leading-snug">
         {entry.title}
       </h3>
-      <p className="text-[14px] text-text-secondary leading-[1.6]">
+      <p className="text-[13px] sm:text-[14px] text-text-secondary leading-[1.6]">
         {entry.description}
       </p>
     </InteractiveCard>

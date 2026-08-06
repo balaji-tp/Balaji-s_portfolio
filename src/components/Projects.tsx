@@ -218,7 +218,7 @@ function ProjectCard({ project, index, isVisible }: ProjectCardProps) {
   return (
     <InteractiveCard
       className={`
-        relative flex flex-col bg-white/[0.02] border border-border-subtle rounded-[24px] p-6 md:p-7
+        relative flex flex-col bg-white/[0.02] border border-border-subtle rounded-[24px] p-5 sm:p-7
         transition-all duration-500 ease-out h-full
         ${isHovered ? 'bg-white/[0.04] border-border-hover' : ''}
         ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
@@ -244,23 +244,23 @@ function ProjectCard({ project, index, isVisible }: ProjectCardProps) {
         </div>
 
         {/* Title */}
-        <h3 className="pr-10 text-[18px] font-bold text-text-primary leading-snug mb-2">
+        <h3 className="pr-10 text-[17px] sm:text-[18px] font-bold text-text-primary leading-snug mb-2">
           {project.title}
         </h3>
 
         {/* Description */}
-        <p className="text-[14px] leading-[1.6] text-text-secondary mb-5 flex-1">
+        <p className="text-[13px] sm:text-[14px] leading-[1.6] text-text-secondary mb-5 flex-1">
           {project.description}
         </p>
 
         {/* Tags */}
-        <div className="flex flex-wrap gap-2 mb-6">
+        <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-6">
           {project.tags.map((tag) => (
             <span
               key={tag}
               className={`
                 inline-block rounded-full border px-2.5 py-0.5
-                text-[11px] font-medium tracking-wide
+                text-[10px] sm:text-[11px] font-medium tracking-wide
                 ${getTagColor(tag)}
               `}
             >
@@ -303,7 +303,7 @@ export default function Projects() {
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
     const el = sectionRef.current;
@@ -316,26 +316,26 @@ export default function Projects() {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative px-6 py-24 md:py-32 px-6 md:px-10 max-w-[1325px] mx-auto overflow-hidden"
+      className="relative py-16 md:py-32 px-4 sm:px-6 md:px-10 max-w-[1325px] mx-auto overflow-hidden"
     >
       {/* Section heading */}
       <div
         className={`
-          flex flex-col items-start gap-4 mb-14 transition-all duration-700
+          flex flex-col items-center text-center md:items-start md:text-left gap-3 sm:gap-4 mb-10 md:mb-14 transition-all duration-700
           ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}
         `}
       >
         <span className="section-tag">// PROJECTS</span>
-        <h2 className="text-[36px] md:text-[48px] font-bold tracking-tight text-text-primary">
+        <h2 className="text-[32px] sm:text-[36px] md:text-[48px] font-bold tracking-tight text-text-primary">
           Engineering Showcase
         </h2>
-        <p className="text-text-muted text-[15px] max-w-[460px] leading-relaxed">
+        <p className="text-text-muted text-[14px] sm:text-[15px] max-w-[460px] leading-relaxed">
           A curated collection of systems I&apos;ve designed and built.
         </p>
       </div>
 
       {/* Project grid — 3-col desktop */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project, i) => (
           <div key={project.title}>
             <ProjectCard project={project} index={i} isVisible={isVisible} />

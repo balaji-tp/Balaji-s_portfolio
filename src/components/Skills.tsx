@@ -179,20 +179,20 @@ function SkillCategoryCard({
   return (
     <div ref={ref} className="h-full">
       <InteractiveCard
-        className={`card-glass p-7 transition-all duration-700 ease-out h-full
+        className={`card-glass p-5 sm:p-7 transition-all duration-700 ease-out h-full
           ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
         style={{ transitionDelay: `${index * 150}ms` }}
       >
         {/* Header */}
-        <div className="flex items-center gap-3 mb-6">
-          <div className="flex items-center justify-center w-12 h-12 rounded-[14px] bg-lime/10 border border-lime/20">
+        <div className="flex items-center gap-3 mb-5 sm:mb-6">
+          <div className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-[14px] bg-lime/10 border border-lime/20">
             {category.icon}
           </div>
-          <h3 className="text-[18px] font-semibold text-text-primary">{category.title}</h3>
+          <h3 className="text-[17px] sm:text-[18px] font-semibold text-text-primary">{category.title}</h3>
         </div>
 
         {/* Skills */}
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-2 sm:gap-2.5">
           {category.skills.map((skill, i) => (
             <SkillChip key={skill.name} name={skill.name} delay={i * 60} />
           ))}
@@ -214,14 +214,14 @@ function CertificationCard({
   return (
     <div ref={ref} className="h-full">
       <InteractiveCard
-        className={`card-gradient-border p-6 transition-all duration-700 ease-out h-full
+        className={`card-gradient-border p-5 sm:p-6 transition-all duration-700 ease-out h-full
           ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
         style={{ transitionDelay: `${index * 150}ms` }}
       >
         {/* Top row: title + badge */}
         <div className="flex items-start justify-between gap-3 mb-1">
           <div className="min-w-0">
-            <h4 className="text-[16px] font-semibold text-text-primary leading-snug truncate">
+            <h4 className="text-[15px] sm:text-[16px] font-semibold text-text-primary leading-snug truncate">
               {cert.title}
             </h4>
             <span className="text-[11px] font-mono text-text-muted tracking-wider uppercase mt-0.5 block">
@@ -232,8 +232,8 @@ function CertificationCard({
           {cert.badge && (
             <span
               className="shrink-0 inline-flex items-center gap-1 rounded-full
-                         bg-lime/10 border border-lime/30 px-2.5 py-0.5
-                         text-[11px] font-semibold text-lime whitespace-nowrap"
+                         bg-lime/10 border border-lime/30 px-2 py-0.5
+                         text-[10px] sm:text-[11px] font-semibold text-lime whitespace-nowrap"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -280,7 +280,7 @@ export default function Skills() {
     <section
       id="skills"
       ref={sectionRef}
-      className="relative w-full py-24 md:py-32 px-6 md:px-10 overflow-hidden max-w-[1325px] mx-auto"
+      className="relative w-full py-16 md:py-32 px-4 sm:px-6 md:px-10 overflow-hidden max-w-[1325px] mx-auto"
     >
       {/* Decorative background gradient */}
       <div
@@ -292,20 +292,20 @@ export default function Skills() {
       <div className="relative z-10 mx-auto">
         {/* Section Header */}
         <div
-          className={`flex flex-col items-start gap-4 mb-14 transition-all duration-700 ease-out
+          className={`flex flex-col items-center text-center md:items-start md:text-left gap-3 sm:gap-4 mb-10 md:mb-14 transition-all duration-700 ease-out
             ${sectionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
         >
           <span className="section-tag">// TECH STACK</span>
-          <h2 className="text-[36px] md:text-[48px] font-bold tracking-tight text-text-primary leading-[1.2]">
+          <h2 className="text-[32px] sm:text-[36px] md:text-[48px] font-bold tracking-tight text-text-primary leading-[1.2]">
             Technical Arsenal
           </h2>
-          <p className="text-text-muted text-[15px] max-w-[460px] leading-relaxed">
+          <p className="text-text-muted text-[14px] sm:text-[15px] max-w-[460px] leading-relaxed">
             A diverse toolkit spanning software, hardware, and professional expertise.
           </p>
         </div>
 
         {/* Skill Category Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 mb-16 md:mb-20">
           {SKILL_CATEGORIES.map((category, i) => (
             <SkillCategoryCard key={category.title} category={category} index={i} />
           ))}
@@ -317,14 +317,14 @@ export default function Skills() {
             ${sectionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
           style={{ transitionDelay: '400ms' }}
         >
-          <div className="flex flex-col items-start gap-3 mb-8">
+          <div className="flex flex-col items-center text-center md:items-start md:text-left gap-3 mb-8">
             <span className="section-tag">// CERTIFIED</span>
-            <h3 className="text-[28px] font-bold text-text-primary tracking-tight">
+            <h3 className="text-[24px] sm:text-[28px] font-bold text-text-primary tracking-tight">
               NPTEL Credentials
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {CERTIFICATIONS.map((cert, i) => (
               <CertificationCard key={cert.title} cert={cert} index={i} />
             ))}
