@@ -76,7 +76,7 @@ export default function Timeline() {
             observer.unobserve(el);
           }
         },
-        { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+        { threshold: 0.05, rootMargin: '0px 0px 0px 0px' }
       );
 
       observer.observe(el);
@@ -116,58 +116,25 @@ export default function Timeline() {
               return (
                 <div
                   key={index}
-                  className="relative flex items-start md:items-center"
+                  className="relative flex items-start md:items-center w-full"
                 >
                   {/* Glowing dot */}
                   <div className="absolute left-4 md:left-1/2 -translate-x-1/2 top-6 md:top-1/2 md:-translate-y-1/2 z-10">
                     <div className="w-3 h-3 rounded-full bg-lime shadow-[0_0_10px_rgba(163,230,53,0.6)] ring-4 ring-bg" />
                   </div>
 
-                  {/* Desktop layout */}
-                  <div className="hidden md:flex w-full items-center">
-                    {isLeft ? (
-                      <>
-                        <div className="w-1/2 pr-10">
-                          <div
-                            ref={(el) => {
-                              itemsRef.current[index] = el;
-                            }}
-                            className="opacity-0 -translate-x-8 transition-all duration-700 ease-out"
-                          >
-                            <TimelineCard entry={entry} />
-                          </div>
-                        </div>
-                        <div className="w-1/2" />
-                      </>
-                    ) : (
-                      <>
-                        <div className="w-1/2" />
-                        <div className="w-1/2 pl-10">
-                          <div
-                            ref={(el) => {
-                              itemsRef.current[index] = el;
-                            }}
-                            className="opacity-0 translate-x-8 transition-all duration-700 ease-out"
-                          >
-                            <TimelineCard entry={entry} />
-                          </div>
-                        </div>
-                      </>
-                    )}
-                  </div>
-
-                  {/* Mobile layout */}
-                  <div className="md:hidden pl-12 w-full">
-                    <div
-                      ref={(el) => {
-                        if (!itemsRef.current[index]) {
-                          itemsRef.current[index] = el;
-                        }
-                      }}
-                      className="opacity-0 -translate-x-8 transition-all duration-700 ease-out"
-                    >
-                      <TimelineCard entry={entry} />
-                    </div>
+                  {/* Responsive Card Container - Single element for mobile & desktop */}
+                  <div
+                    ref={(el) => {
+                      itemsRef.current[index] = el;
+                    }}
+                    className={`w-full pl-12 transition-all duration-700 ease-out opacity-0 ${
+                      isLeft
+                        ? 'md:w-1/2 md:pl-0 md:pr-10 md:mr-auto -translate-x-8'
+                        : 'md:w-1/2 md:pl-10 md:ml-auto translate-x-8'
+                    }`}
+                  >
+                    <TimelineCard entry={entry} />
                   </div>
                 </div>
               );
